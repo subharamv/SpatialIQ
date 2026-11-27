@@ -1,0 +1,17 @@
+{
+  "name": "spatialiq",
+  "private": true,
+  "description": "Root scripts: start the server for the current network (Docker), web client dev, tests",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:fast": "node scripts/dev.mjs --no-build",
+    "dev:web": "npm --prefix web run dev",
+    "stop": "docker compose down",
+    "logs": "docker compose logs -f --tail 100",
+    "test": "npm --prefix web test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

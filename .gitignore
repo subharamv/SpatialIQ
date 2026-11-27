@@ -1,0 +1,13 @@
+node_modules/
+.env
+*.zip
+*.pcd
+*.glb
+*.usdz
+# runtime data (database, certs, maps, uploads) - not published
+data/*
+!data/.gitkeep
+*.db
+*.sqlite*
+*.pem
+*.key

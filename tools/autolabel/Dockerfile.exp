@@ -1,0 +1,7 @@
+# Experiment image: the server image plus PyTorch (CPU) and transformers, for OWLv2 auto-labelling
+# (owl_autolabel.py) and scoring (owl_eval.py). Not used by the running app.
+#   docker compose build                      # builds clovear-clovear first
+#   docker build -t clovear-exp -f tools/autolabel/Dockerfile.exp .
+FROM clovear-clovear
+RUN pip install -q --no-cache-dir torch==2.4.1 --index-url https://download.pytorch.org/whl/cpu \
+    && pip install -q --no-cache-dir transformers==4.44.2

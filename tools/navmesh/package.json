@@ -1,0 +1,15 @@
+{
+  "name": "navmesh",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "recast-navigation": "^0.43.1"
+  }
+}

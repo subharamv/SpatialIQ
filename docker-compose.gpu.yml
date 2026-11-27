@@ -1,0 +1,18 @@
+# NVIDIA GPU for Gaussian splat training (about 5-10x faster than CPU, and the "Best" preset in reasonable time).
+# Needs an NVIDIA GPU with a recent driver and GPU support in Docker (Docker Desktop with WSL 2 on Windows,
+# or the NVIDIA Container Toolkit on Linux). Use together with the main file:
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build
+# Not tested on the development PC (it has no NVIDIA GPU).
+services:
+  clovear:
+    build:
+      args:
+        WITH_SPLAT: "true"
+        SPLAT_RUNTIME: "cuda"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

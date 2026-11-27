@@ -1,0 +1,23 @@
+services:
+  clovear:
+    build:
+      context: .
+      args:
+        WITH_COLMAP: "false"   # "true" adds COLMAP for 360 video (dense step needs a CUDA build)
+        # Gaussian splat training (OpenSplat, AGPL-3.0, run as a separate program). Off by default: set
+        # CLOVEAR_WITH_SPLAT=true in .env to build it (adds ~1 GB and ~15 min to the first build). Importing
+        # splats works without it. NVIDIA GPU: docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build
+        WITH_SPLAT: ${CLOVEAR_WITH_SPLAT:-false}
+        SPLAT_RUNTIME: ${CLOVEAR_SPLAT_RUNTIME:-cpu}
+    ports:
+      - "8443:8443"
+    volumes:
+      - ./data:/data
+    environment:
+      # LAN address of this PC, so phones can open https://<ip>:8443 and QR codes point here.
+      CLOVEAR_HOST_IP: ${CLOVEAR_HOST_IP:-}
+      CLOVEAR_PUBLIC_URL: https://${CLOVEAR_HOST_IP:-localhost}:8443
+      # Optional: MultiSet as a localization provider while our own VPS is built.
+      MULTISET_CLIENT_ID: ${MULTISET_CLIENT_ID:-}
+      MULTISET_CLIENT_SECRET: ${MULTISET_CLIENT_SECRET:-}
+    restart: unless-stopped
